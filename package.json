@@ -1,0 +1,17 @@
+{
+  "name": "str-manipulation",
+  "version": "1.0.0",
+  "description": "Coding exercise for AI Insurance application",
+  "license": "ISC",
+  "author": "Federico Ignacio Pacheco Pilan",
+  "type": "commonjs",
+  "main": "src.js",
+  "scripts": {
+    "test": "mocha --ui tdd",
+    "test:debug": "mocha --inspect-brk --ui tdd"
+  },
+  "devDependencies": {
+    "chai": "^6.2.1",
+    "mocha": "^11.7.5"
+  }
+}
