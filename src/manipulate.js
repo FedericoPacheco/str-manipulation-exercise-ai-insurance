@@ -10,11 +10,10 @@ function handleM(str) {
   for (let i = 0; i < chars.length; i++) {
     if (chars[i] !== "M") result.push(chars[i]);
     else {
-      const leftSubstr = chars.slice(0, i);
-      const lastValidChar = leftSubstr.findLast((c) => c !== "M" && c !== "N");
+      const leftChars = chars.slice(0, i);
+      const lastValidChar = leftChars.findLast((c) => c !== "M" && c !== "N");
       if (!!lastValidChar) {
-        const lastValidCharIdx = leftSubstr.lastIndexOf(lastValidChar);
-        result.splice(lastValidCharIdx, 0, lastValidChar);
+        result.splice(leftChars.lastIndexOf(lastValidChar), 0, lastValidChar);
       }
     }
   }
@@ -24,11 +23,15 @@ function handleM(str) {
 function handleN(str) {
   const result = [];
   const chars = str.split("");
-  for (let i = 0; i < chars.length; i++) {
-    if (chars[i] !== "N") result.push(chars[i]);
-    else {
+  let i = 0;
+  while (i < chars.length) {
+    if (chars[i] !== "N") {
+      result.push(chars[i]);
+      i++;
+    } else {
       const lastNIndex = chars.slice(i + 1).findIndex((c) => c === "N");
-      i = lastNIndex !== -1 ? lastNIndex + 1 : i + 1;
+      if (lastNIndex !== -1) i = lastNIndex + 2;
+      else i += 2;
     }
   }
   return result.join("");
