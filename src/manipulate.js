@@ -1,33 +1,37 @@
 function manipulate(str) {
-  let resultM = [];
+  const resultM = handleM(str);
+  const resultN = handleN(resultM);
+  return resultN;
+}
+
+function handleM(str) {
+  const result = [];
   const chars = str.split("");
   for (let i = 0; i < chars.length; i++) {
-    if (chars[i] !== "M") resultM.push(chars[i]);
+    if (chars[i] !== "M") result.push(chars[i]);
     else {
-      // resultM.push(
-      //   chars
-      //     .slice(0, i)
-      //     .reverse()
-      //     .find((c) => c !== "M" && c !== "N") || ""
-      // );
       const leftSubstr = chars.slice(0, i);
       const lastValidChar = leftSubstr.findLast((c) => c !== "M" && c !== "N");
       if (!!lastValidChar) {
         const lastValidCharIdx = leftSubstr.lastIndexOf(lastValidChar);
-        resultM.splice(lastValidCharIdx, 0, lastValidChar);
+        result.splice(lastValidCharIdx, 0, lastValidChar);
       }
     }
   }
+  return result.join("");
+}
 
-  let resultN = [];
-  for (let i = 0; i < resultM.length; i++) {
-    if (resultM[i] === "N") {
-      const lastNIndex = resultM.slice(i + 1).findIndex((c) => c === "N");
+function handleN(str) {
+  const result = [];
+  const chars = str.split("");
+  for (let i = 0; i < chars.length; i++) {
+    if (chars[i] !== "N") result.push(chars[i]);
+    else {
+      const lastNIndex = chars.slice(i + 1).findIndex((c) => c === "N");
       i = lastNIndex !== -1 ? lastNIndex + 1 : i + 1;
-    } else resultN.push(resultM[i]);
+    }
   }
-
-  return resultN.join("");
+  return result.join("");
 }
 
 module.exports = manipulate;
