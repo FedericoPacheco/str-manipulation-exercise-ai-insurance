@@ -1,4 +1,4 @@
-function manipulate(str) {
+function transform(str) {
   const resultM = handleM(str);
   const resultN = handleN(resultM);
   return resultN;
@@ -37,4 +37,4 @@ function handleN(str) {
   return result.join("");
 }
 
-module.exports = manipulate;
+module.exports = transform;

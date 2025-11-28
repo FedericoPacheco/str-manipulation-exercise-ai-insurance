@@ -10,7 +10,7 @@ Given a random string composed of lower case characters and M and N characters, 
 
 ## Solution
 
-The solution can be found in `manipulate.js`. To run the test cases, use the following commands:
+The solution can be found in `transform.js`. To run the test cases, use the following commands:
 
 ```bash
 npm install
